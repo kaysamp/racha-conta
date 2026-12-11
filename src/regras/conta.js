@@ -1,10 +1,55 @@
 export function paraCentavos(Reais) {
-    return Math.round (Reais * 100)
+  return Math.round(Reais * 100);
 }
 
 export function calcularGorjeta(x, percentual = 10) {
-    return Math.round (x * percentual / 100)
+  return Math.round((x * percentual) / 100);
 }
-export function formatarReais (y) {
- return `R$ ${(y / 100).toFixed(2)}`
+export function formatarReais(y) {
+  return `R$ ${(y / 100).toFixed(2)}`;
+}
+export function lerValor(texto) {
+  let limpo = texto.trim();
+  limpo = limpo.replace("R$", "");
+  limpo = limpo.trim();
+  limpo = limpo.replace(",", ".");
+  return paraCentavos(Number(limpo));
+}
+export function lerPessoas(texto) {
+  const pessoas = Number(texto.trim());
+  if (Number.isInteger(pessoas) && pessoas >= 1 && pessoas <= 50) {
+    return pessoas;
+  }
+  return null;
+}
+
+export function somarItens(itens) {
+  let soma = 0;
+  for (const item of itens) {
+    soma = soma + paraCentavos(item.preco) * item.quantidade;
+  }
+  return soma;
+}
+
+export function dividirConta(total, pessoas) {
+  const parte = Math.floor(total / pessoas);
+  const sobra = total % pessoas;
+  const partes = [];
+  for (let i = 0; i < pessoas; i++) {
+    if (i < sobra) {
+      partes.push(parte + 1);
+    } else {
+      partes.push(parte);
+    }
+  }
+  return partes;
+}
+
+export function formatarDataHora(data) {
+  const dia = String(data.getDate()).padStart(2, '0');
+  const mes = String(data.getMonth() + 1).padStart(2, '0');
+  const ano = data.getFullYear();
+  const hora = String(data.getHours()).padStart(2, '0');
+  const minuto = String(data.getMinutes()).padStart(2, '0');
+  return `${dia}/${mes}/${ano} ${hora}:${minuto}`;
 }
