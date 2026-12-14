@@ -14,8 +14,8 @@ const texto = fs.readFileSync("src/data/conta.json", "utf-8");
 const conta = JSON.parse(texto);
 
 let subtotalCentavos = somarItens(conta.itens);
-let totalCentavos =
-  subtotalCentavos + calcularGorjeta(subtotalCentavos, conta.gorjeta);
+let totalCentavos = subtotalCentavos + calcularGorjeta(subtotalCentavos, conta.gorjeta);
+const partes = dividirConta(totalcCentavos, pessoas);
 const unidades_pedidas = conta.itens.reduce(
   (total, item) => total + item.quantidade,
   0,
