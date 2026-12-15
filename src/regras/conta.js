@@ -2,8 +2,8 @@ export function paraCentavos(Reais) {
   return Math.round(Reais * 100);
 }
 
-export function calcularGorjeta(x, percentual = 10) {
-  return Math.round((x * percentual) / 100);
+export function calcularGorjeta(subtotal, percentual = 10) {
+  return Math.round((subtotal * percentual) / 100);
 }
 export function formatarReais(y) {
   return `R$ ${(y / 100).toFixed(2)}`;
@@ -52,4 +52,20 @@ export function formatarDataHora(data) {
   const hora = String(data.getHours()).padStart(2, '0');
   const minuto = String(data.getMinutes()).padStart(2, '0');
   return `${dia}/${mes}/${ano} ${hora}:${minuto}`;
+}
+
+export function montarRecibo(dados) {
+  const gorjeta = calcularGorjeta(dados.subtotal, dados.percentual);
+  const total = dados.subtotal + gorjeta;
+  const partes = dividrConta(dados, dados.pessoa);
+ const linhas = [];
+  linhas.push(dados.restaurante);
+  linhas.push(formatarDataHora(dados.data));
+  linhas.push(`Subtotal: ${formatarReais(dados.subtotal)}`);
+  linhas.push(`Gorjeta (${dados.percentual}%): ${formatarReais(gorjeta)}`);
+  linhas.push(`Total: ${formatarReais(total)}`);
+  for (let i = 0; i < partes.length; i++) {
+    linhas.push(`Pessoa ${i + 1}: ${formatarReais(partes[i])}`);
+  }
+  return linhas.join('\n');
 }
