@@ -1,0 +1,22 @@
+{
+  "name": "racha-conta",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest",
+    "racha": "node src/scripts/racha.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "jest": "^30.5.2",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.29.17",
+    "babel-jest": "^30.5.2"
+  }
+}
